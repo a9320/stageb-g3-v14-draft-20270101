@@ -1,0 +1,110 @@
+# G3 v1.4 草案机械一致性检查 · 2027-01-01
+file: 外部Docker试跑-阶段B-G3-第2题FlagCommand单题任务书-v1.4-草案-20270101.md
+bytes: 169499
+sha256: 1fd1f02fadc165cf41162d21140bc27c62ed1531b13961da86f2b3eb58c8f514
+scripts: g3_driver_v14.py 0a6b1241885f6972e475c2435219cf547b539b13882c27a811c9aa69161e388b | g3_build_v14.sh 21ac388d79a3b9671f3ca5afecc7896f476ee406a7cea7f9ed66f0900090bef6 | g3_s06_precheck_v14.sh 19b23229bd599f1c2df1598fd345456dcf720ff682501c3bdb96120df1e29a00 | v14-script-sha256.txt 7a593343ea2f477c4f0d5202ea7dbf35840a9893db8c847180486f34c8f214a2 | v14-version-binding.json 18ba6fd6ebad15238453a1a32605acc5dd422c50ca94c807801078a7b1833eb8
+ids unique: 97 checks, 97 distinct ids
+
+| 结果 | 编号 | 检查项 | 备注 |
+|---|---|---|---|
+| PASS | V14-001 | v1.2 FINAL sha unchanged | a7afa91f719c5b84 |
+| PASS | V14-002 | v1.3 FINAL sha unchanged (read-only baseline) | 049f37bea1c1626f |
+| PASS | V14-003 | v1.3 FINAL three scripts sha unchanged |  |
+| PASS | V14-004 | original v1.2 scripts sha unchanged |  |
+| PASS | V14-005 | new g3_build_v14.sh exists, independent name, sha == manifest == binding | 21ac388d79a3b967 |
+| PASS | V14-006 | new g3_driver_v14.py exists, independent name, sha == manifest == binding | 0a6b1241885f6972 |
+| PASS | V14-007 | new g3_s06_precheck_v14.sh exists, independent name, sha == manifest == binding | 19b23229bd599f1c |
+| PASS | V14-008 | binding: base v1.3 FINAL sha + new v1.4 draft file/sha |  |
+| PASS | V14-009 | binding status DRAFT_NOT_FROZEN_NOT_AUTHORIZED; one-attempt scope |  |
+| PASS | V14-010 | taskbook title/status: v1.4 draft, not frozen, not authorized |  |
+| PASS | V14-011 | fixed build command (taskbook §3.6/§5.2 + build_v14): timeout 10740s env DOCKER_BUILDKIT=0 docker build --network=host |  |
+| PASS | V14-012 | build_v14: no buildx / --allow / --load / entitlement in any non-comment line (only meta fields buildx_used=false / entitlement=not_applicable_legacy_builder) |  |
+| PASS | V14-013 | build_v14 non-comment lines: no entitlement rule / BuildKit refusal classification |  |
+| PASS | V14-014 | build_v14 builder-evidence: legacy help + network flag scope + buildkit_env=0 + flags false |  |
+| PASS | V14-015 | taskbook §5.2: --network=host scope = RUN instructions; evidence requires proxy.log + Running in + Step N/M + proxy-summary PASS |  |
+| PASS | V14-016 | taskbook §5.2 8: failure/timeout/partial image/residual containers evidence semantics |  |
+| PASS | V14-017 | taskbook §5.2 9: success evidence gate with BUILD_OK / BUILD_OK_WITH_CACHE_HITS / BUILD_EVIDENCE_GATE_FAILED + id prefix match + tagged + steps + residual + proxy PASS |  |
+| PASS | V14-018 | taskbook §5.2 10 + build_v14 cache-notes: legacy cache semantics, BuildKit Build cache is different store, no prune |  |
+| PASS | V14-019 | build_v14 parser covers legacy vocabulary incl. 'Removed intermediate container' (confirmed in P2 retry output) |  |
+| PASS | V14-020 | build_v14 evidence gate checks + three verdicts |  |
+| PASS | V14-021 | build_v14 writes BUILD_RESULT on success/failure/timeout/evidence-gate/precheck paths; verdict appended not overwriting identity lines |  |
+| PASS | V14-022 | build_v14 read-only reconciliation on success AND failure (ss diff + proxy summary + resources) |  |
+| PASS | V14-023 | build_v14 records partial image + residual containers; never rm/rmi/prune |  |
+| PASS | V14-024 | build_v14 success path: inspect Id + full inspect archive + arch/os/size |  |
+| PASS | V14-025 | build_v14 proxy summary: INCOMPLETE on missing/empty/unparseable; allowed + connection-end targets allowlist-checked; denied by decision |  |
+| PASS | V14-026 | build_v14: precheck runs FIRST; non-zero -> BLOCKED_ENV + exit before any build |  |
+| PASS | V14-027 | build_v14: no S07 fallback; Dockerfile.effective + build-context existence check |  |
+| PASS | V14-028 | precheck v14: 6 classes + 核验0; output dir build-v14-precheck; precheck-v14.txt/json |  |
+| PASS | V14-029 | precheck 核验0: v14 manifest + v1.4 scripts + v1.3 FINAL script-unchanged guard + original scripts |  |
+| PASS | V14-030 | precheck 核验5a: legacy builder help (rc=0/Usage/--network string/wrapped RUN scope text/--build-arg/server 29.10.2) |  |
+| PASS | V14-031 | precheck 核验5b: Dockerfile classic-syntax scan + pinned base local + RepoDigest |  |
+| PASS | V14-032 | precheck v14: no entitlement rule / buildx-check / buildx inspect (legacy builder); buildx version informational only |  |
+| PASS | V14-033 | precheck 核验1/2/3/4/4b/6/keepalive verbatim inherited (budget/engine/proxy/isolation/distro/daemon/keepalive) |  |
+| PASS | V14-034 | precheck: set -u is first non-comment line; sole PASS exit is last line |  |
+| PASS | V14-035 | driver v14: STEPS[06] -> g3-06-build-v14 / 10800 / g3_build_v14.sh |  |
+| PASS | V14-036 | driver v14: S00–S05,S07–S13 STEPS identical to v1.3; scope.wait(OS+60) dynamic |  |
+| PASS | V14-037 | driver v14: observer/atomic sealing/stop confirmation/S1-S2 preserved from v1.3 |  |
+| PASS | V14-038 | taskbook: §3.10 added; §2.10 heading + D7 |  |
+| PASS | V14-039 | taskbook §3.10 5: downstream linkage findings S07/S08/S12/S13 documented (S12 path + report generator path) |  |
+| PASS | V14-040 | taskbook §3.6: S06 v1.4 time budget (10800/10740/45/60) with legacy command |  |
+| PASS | V14-041 | taskbook §5.2 precheck paragraph: v14 script, 核验0 v14 manifest + v1.3 guard, 核验5 5a/5b legacy, output dir builder-check.txt |  |
+| PASS | V14-042 | taskbook §7.2: S06 row g3-06-build-v14 + note; no stale S06 v13 row |  |
+| PASS | V14-043 | taskbook §7.2 build description: g3_build_v14.sh steps + legacy path measured evidence (P1/P2) + limits |  |
+| PASS | V14-044 | taskbook §8: S06 v1.4 failure rows + BUILD_EVIDENCE_GATE_FAILED + legacy builder unavailable -> BLOCKED_ENV |  |
+| PASS | V14-045 | taskbook §9 ⑦: S06 v1.4 acceptance conditions |  |
+| PASS | V14-046 | taskbook §10.1/10.2/10.3: GPT135/136/137 rows + v1.4 auth rule + v1.4 status rows |  |
+| PASS | V14-047 | taskbook §3.10 7 / §10.3 / footer: event D fix + original JSON unchanged + S06 stopped + v1.4 footer |  |
+| PASS | EV-001 | lib: bounded fail-closed parser; buffered output only after boundary checks |  |
+| PASS | EV-002 | event D helper patched to use lib (old buggy awk stop-pattern gone) |  |
+| PASS | EV-003 | WSL read-only tests: 8/8 PASS (normal-end + fail-closed classes) |  |
+| PASS | EV-004 | original event D JSON kept unchanged (ten_items_pass=false, sha matches binding; never rewritten to true) |  |
+| PASS | EV-005 | event D recheck: 10/10, read-only, recovery not re-run; apply_rc=0 connectivity/nstat ok |  |
+| PASS | EV-006 | binding eventD_verify_fix: lib/tests/output sha + 8/8 |  |
+| PASS | EV-007 | event D authorization consumed/reuse forbidden (taskbook + auth + binding) |  |
+| PASS | EV-008 | P1/P2 evidence present; P2 retry result P2_PASS=true |  |
+| PASS | DR-001 | dry-run latest: fail-closed exit reachable (S06_PRECHECK=BLOCKED_ENV) | precheck-v14-dryrun-20270101T215359 |
+| PASS | DR-002 | dry-run FAIL set is exactly {核验1} (Windows identity file 08-budget/budget-monitor-process-check.json not written before S06; state itself fresh pid=23164); 核验5a/5b/4/4b/2/3/6/keepalive/0 PASS | 核验1 |
+| PASS | DR-003 | dry-run: 核验5a/5b legacy builder PASS in current env; 核验4/4b/keepalive PASS |  |
+| PASS | DR-004 | dry-run sandbox copy == packaged precheck except the single OUT line | copy 26691 B |
+| PASS | DR-005 | binding precheck_dryrun points to latest dry-run dir; fail_set=[核验1] |  |
+| PASS | CH-001 | Dockerfile.effective: classic syntax (no BuildKit-only features), pinned FROM |  |
+| PASS | CH-002 | BUILD allowlist 8 hosts identical (taskbook/v1.3/build_v14) |  |
+| PASS | CH-003 | history intact: script-hashes.txt and v13 manifest untouched (no v14 entries) |  |
+| PASS | V14-048 | SHA chain: taskbook embeds 3 script SHAs + manifest SHA; binding taskbook/manifest SHAs match |  |
+| PASS | V14-049 | auth draft embeds 3 script SHAs + manifest SHA + taskbook SHA + binding SHA + taskbook file name |  |
+| PASS | V14-050 | auth draft: NOT AUTHORIZED, v1.4 exact confirmation sentence, legacy builder scope, no S07–S13, no inheritance, consumed recoveries |  |
+| PASS | V14-051 | auth draft: explicit prohibitions + stop conditions for v1.4 (no prune/residual removal; history read-only; 5a/5b; timeout/evidence gate) |  |
+| PASS | BIND-01 | binding gpt_rulings: 10 complete unique strings 127-133,135-137 in order |  |
+| PASS | BIND-02 | binding builder: type legacy / env / command / flags false / entitlement n.a. / network scope |  |
+| PASS | BIND-03 | binding builder.measured_evidence: P1 PASS (rc=0 1.34s), P2 first FAIL, P2 retry PASS (rc=0 3.33s) |  |
+| PASS | BIND-04 | binding evidence_requirements: verdicts + gate checks + failure semantics |  |
+| PASS | BIND-05 | binding paths + S06 parameters (10800/10740/45/60) |  |
+| PASS | BIND-06 | binding historical_v13_files: v1.3 FINAL files read-only (sha matches current files) |  |
+| PASS | ST-001 | bash -n g3_build_v14.sh |  |
+| PASS | ST-002 | bash -n g3_s06_precheck_v14.sh |  |
+| PASS | ST-003 | python -m py_compile g3_driver_v14.py |  |
+| PASS | ST-004 | no NUL / no CR bytes in the three v14 scripts (LF only) |  |
+| PASS | ST-005 | shebangs intact |  |
+| PASS | ST-006 | bash -n lib + tests + event D helper |  |
+| PASS | BASE-01 | §7.2 row present: g3-00-precheck OS=180 |  |
+| PASS | BASE-02 | §7.2 row present: g3-01-checkout OS=300 |  |
+| PASS | BASE-03 | §7.2 row present: g3-02-datareview OS=300 |  |
+| PASS | BASE-04 | §7.2 row present: g3-03-digest-budget OS=180 |  |
+| PASS | BASE-05 | §7.2 row present: g3-04-engine-start OS=120 |  |
+| PASS | BASE-06 | §7.2 row present: g3-05-pull OS=600 |  |
+| PASS | BASE-07 | §7.2 row present: g3-06-build-v14 OS=10800 |  |
+| PASS | BASE-08 | §7.2 row present: g3-07-compose OS=180 |  |
+| PASS | BASE-09 | §7.2 row present: g3-08-container OS=360 |  |
+| PASS | BASE-10 | §7.2 row present: g3-09-stop-cleanup OS=240 |  |
+| PASS | BASE-11 | §7.2 row present: g3-10-fault-injection OS=240 |  |
+| PASS | BASE-12 | §7.2 row present: g3-11-network-restore OS=180 |  |
+| PASS | BASE-13 | §7.2 row present: g3-12-engine-stop OS=120 |  |
+| PASS | BASE-14 | §7.2 row present: g3-13-seal OS=300 |  |
+| PASS | BASE-15 | no stale v1.2/v1.3 S06 acceptance/row text |  |
+| PASS | BASE-16 | §3.9 + §3.10 + S1 rules present |  |
+| PASS | BASE-17 | §5.2/§5.3/§10.2 intact |  |
+| PASS | BASE-18 | taskbook sha stable during check; v1.3 FINAL still unchanged |  |
+
+本检查仅验证文件存在性、SHA-256、文本字段、版本引用、命令参数、脚本静态语法（bash -n / py_compile）与跨文件一致性，不替代脚本运行测试、S1/S2 监督验证或真实 Docker 构建验证。v1.4 为草案（未冻结、未授权）；S06 保持停止。
+
+TOTAL=97 PASS=97 FAIL=0
